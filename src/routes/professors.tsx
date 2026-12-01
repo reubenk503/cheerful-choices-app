@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
-import html from "../screens/professors.html?raw";
+import { professorsHtml } from "../screens/professors-page";
 
 export const Route = createFileRoute("/professors")({
   server: {
     handlers: {
       GET: () =>
-        new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } }),
+        new Response(professorsHtml, { headers: { "content-type": "text/html; charset=utf-8" } }),
     },
   },
   component: ScreenFrame,
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/professors")({
 function ScreenFrame() {
   useEffect(() => {
     document.open();
-    document.write(html.replace(/<head>/i, "<head><base target=\"_self\">"));
+    document.write(professorsHtml.replace(/<head>/i, "<head><base target=\"_self\">"));
     document.close();
   }, []);
 
