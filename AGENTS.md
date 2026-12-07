@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Resolve certificate asset pointers against the public site origin so thumbnails and full-size viewers do not depend on an embedded preview's asset proxy.

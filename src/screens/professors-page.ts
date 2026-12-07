@@ -10,9 +10,11 @@ import carlTefl from "../assets/carl-tefl-certificate.jpg.asset.json?raw";
 
 // Certificate image URLs come from the CDN asset pointers in src/assets,
 // so the HTML below only carries tokens and never a hand-written URL.
+// Use the public origin so embedded previews do not have to proxy the images.
 function certificateUrl(pointerJson: string): string {
   const parsed = JSON.parse(pointerJson) as { url?: unknown };
-  return typeof parsed.url === "string" ? parsed.url : "";
+  if (typeof parsed.url !== "string" || !parsed.url) return "";
+  return new URL(parsed.url, "https://cheerful-choices-app.lovable.app").href;
 }
 
 const replacements: Record<string, string> = {
