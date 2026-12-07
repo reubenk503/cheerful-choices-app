@@ -14,7 +14,10 @@ import carlTefl from "../assets/carl-tefl-certificate.jpg.asset.json?raw";
 function certificateUrl(pointerJson: string): string {
   const parsed = JSON.parse(pointerJson) as { url?: unknown };
   if (typeof parsed.url !== "string" || !parsed.url) return "";
-  return new URL(parsed.url, "https://cheerful-choices-app.lovable.app").href;
+  const url = new URL(parsed.url, "https://cheerful-choices-app.lovable.app");
+  // Avoid reusing failed image responses cached before the public-origin fix.
+  url.searchParams.set("v", "2");
+  return url.href;
 }
 
 const replacements: Record<string, string> = {
